@@ -260,6 +260,7 @@
         box-shadow: 0 3px 8px rgba(20, 40, 26, 0.18);
       }
       .teaser-marker:hover .pin-bubble, .teaser-marker:focus-visible .pin-bubble { background: var(--green-deep); }
+      .teaser-marker[hidden] { display: none; }
       .teaser-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
       .teaser-foot p { margin: 0; color: var(--ink-soft); font-weight: 600; }
 
@@ -1046,7 +1047,7 @@
       <section class="block" id="map-teaser">
         <div class="wrap">
           <div class="section-head"><h2>Where can we find fungi in Burnaby?</h2></div>
-          <p class="section-sub">These are my favourite hunting grounds. Tap a mushroom marker to open the big map and see what I found there.</p>
+          <p class="section-sub">Tap a mushroom marker to open the big map and see what I found there. A place only gets a marker after a journal entry names it.</p>
           <div class="teaser">
             <div class="teaser-top">
               <h3>My fungi map of Burnaby</h3>
@@ -1070,21 +1071,21 @@
                 </g>
                 <path d="M180 290 Q330 240 470 262 T760 240" stroke="#e8dfc0" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 16"/>
               </svg>
-              <button type="button" class="teaser-marker" style="left:76%; top:30%;" data-goto-map="0" aria-label="Open the map at Burnaby Lake">
+              <button type="button" class="teaser-marker" style="left:76%; top:30%;" data-goto-map="0" aria-label="Open the map at Burnaby Lake" hidden>
                 <span class="pin-bubble"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C14 6 6.5 14 5.5 23h37C41.5 14 34 6 24 6Z" fill="#fffdf4"/><path d="M20 23h8l-1 12a3 3 0 0 1-3 2.6h-.4a3 3 0 0 1-3-2.6L20 23Z" fill="#fffdf4"/></svg></span>
                 <span class="pin-label">Burnaby Lake</span>
               </button>
-              <button type="button" class="teaser-marker" style="left:47%; top:52%;" data-goto-map="1" aria-label="Open the map at Deer Lake">
+              <button type="button" class="teaser-marker" style="left:47%; top:52%;" data-goto-map="1" aria-label="Open the map at Deer Lake" hidden>
                 <span class="pin-bubble"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C14 6 6.5 14 5.5 23h37C41.5 14 34 6 24 6Z" fill="#fffdf4"/><path d="M20 23h8l-1 12a3 3 0 0 1-3 2.6h-.4a3 3 0 0 1-3-2.6L20 23Z" fill="#fffdf4"/></svg></span>
                 <span class="pin-label">Deer Lake</span>
               </button>
-              <button type="button" class="teaser-marker" style="left:15%; top:64%;" data-goto-map="2" aria-label="Open the map at Central Park">
+              <button type="button" class="teaser-marker" style="left:15%; top:64%;" data-goto-map="2" aria-label="Open the map at Central Park" hidden>
                 <span class="pin-bubble"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C14 6 6.5 14 5.5 23h37C41.5 14 34 6 24 6Z" fill="#fffdf4"/><path d="M20 23h8l-1 12a3 3 0 0 1-3 2.6h-.4a3 3 0 0 1-3-2.6L20 23Z" fill="#fffdf4"/></svg></span>
                 <span class="pin-label">Central Park</span>
               </button>
             </div>
             <div class="teaser-foot">
-              <button type="button" class="btn btn-primary" data-goto-map="0">
+              <button type="button" class="btn btn-primary" data-goto-map="">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v14.2a.6.6 0 0 0 .8.6L9 18.5l6 3 5.3-2.3a1 1 0 0 0 .7-1V4a.6.6 0 0 0-.8-.6L15 5.6"/><path d="M9 3v15.5"/><path d="M15 5.6V21"/></svg>
                 Open the full fungi map
               </button>
@@ -1092,7 +1093,7 @@
                 <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4C13 4 5 13.5 4 24h40C43 13.5 35 4 24 4Z" fill="#c8402f"/><circle cx="15" cy="14" r="3.2" fill="#fffdf4"/><circle cx="29" cy="10" r="2.4" fill="#fffdf4"/><circle cx="34" cy="18" r="2.8" fill="#fffdf4"/><path d="M20 24h8l-1.2 14a3 3 0 0 1-3 2.7h-.6a3 3 0 0 1-3-2.7L20 24Z" fill="#f3e5c3" stroke="#22392a" stroke-width="1.6"/></svg>
                 Browse the map by mushroom
               </button>
-              <p>Burnaby Lake, Deer Lake and Central Park — three parks, endless mushrooms after the rain.</p>
+              <p id="teaser-places-text">No places on the map yet — a place gets a marker only after a journal entry names it.</p>
             </div>
           </div>
         </div>
@@ -1231,7 +1232,7 @@
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
               Back to the journal
             </button>
-            <button type="button" class="btn btn-ghost" data-goto-map="0">
+            <button type="button" class="btn btn-ghost" data-goto-map="">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
               Explore the map
             </button>
@@ -1437,14 +1438,14 @@
         <div class="map-head">
           <div>
             <h1>YF&rsquo;s Fungi Map of Burnaby</h1>
-            <p>Everything on this map comes straight from my journal entries — the place written in each entry is looked up on the map and pinned where the mushrooms were found. One journal can list many mushrooms from the same walk, and every one of them appears here. An entry only appears here when it has a real place that can be found: an entry with no place written, or with a place that can&rsquo;t be found, has no location and stays in the journal only — it is not on this map. Tap a pin to see the mushrooms&rsquo; names and the date they were found. Look two ways: pick a <strong>place</strong> to see what I found there — or pick a <strong>mushroom</strong> to see where I found it. In the mushroom list, entries with the same name or the same scientific name are grouped together: the big number on each row shows how many different places that mushroom was found in, and picking a mushroom lights up <strong>all</strong> of its places on the map at the same time.</p>
+            <p>Everything on this map comes straight from my journal entries — the place written in each entry is looked up on the map and pinned where the mushrooms were found. One journal can list many mushrooms from the same walk, and every one of them appears here. An entry only appears here when it has a real place that can be found: an entry with no place written, or with a place that can&rsquo;t be found, has no location and stays in the journal only — it is not on this map. A place with no journal entry does not appear on this map at all — no pin and no list row. Tap a pin to see the mushrooms&rsquo; names and the date they were found. Look two ways: pick a <strong>place</strong> to see what I found there — or pick a <strong>mushroom</strong> to see where I found it. In the mushroom list, entries with the same name or the same scientific name are grouped together: the big number on each row shows how many different places that mushroom was found in, and picking a mushroom lights up <strong>all</strong> of its places on the map at the same time.</p>
           </div>
         </div>
 
         <div class="map-layout">
           <div>
             <div class="map-box">
-              <div id="map" role="application" aria-label="Map of Burnaby, BC with markers for Burnaby Lake, Deer Lake and Central Park"></div>
+              <div id="map" role="application" aria-label="Map of Burnaby, BC with markers for the places named in YF&rsquo;s journal entries"></div>
               <p class="map-fallback" id="map-fallback" hidden>The interactive map can&rsquo;t load right now — but you can still tap a place in the list to see my finds.</p>
             </div>
             <div class="map-safety">
@@ -1462,18 +1463,7 @@
             <div id="by-place-pane">
               <p class="map-geocode-status" id="map-geocode-status" role="status">Locating the places from your journal entries on the map&hellip;</p>
               <div class="place-list" id="place-list" role="list" aria-label="Places on the map">
-                <button type="button" class="place-row map-selected" data-place="0">
-                  <span class="num">1</span>
-                  <span><span class="pl-name">Burnaby Lake</span><span class="pl-sub">Burnaby Lake Regional Park — an exploring spot</span></span>
-                </button>
-                <button type="button" class="place-row" data-place="1">
-                  <span class="num">2</span>
-                  <span><span class="pl-name">Deer Lake</span><span class="pl-sub">Deer Lake Park — an exploring spot</span></span>
-                </button>
-                <button type="button" class="place-row" data-place="2">
-                  <span class="num">3</span>
-                  <span><span class="pl-name">Central Park</span><span class="pl-sub">Central Park, Burnaby — an exploring spot</span></span>
-                </button>
+                <!-- Filled by script: only places named in a journal entry appear here. -->
               </div>
 
               <article class="detail" id="detail-panel" aria-live="polite">
@@ -1514,6 +1504,13 @@
       (function () {
         "use strict";
 
+        /* Registry of known places: the three parks below are kept so
+           a journal entry naming one of them matches it and pins at
+           the right coordinates, and places found by looking up an
+           entry's place text are added here too. Being in this list
+           does NOT put a place on the map — a place is only shown
+           (pin, list row, home-page marker) once a journal entry
+           names it. See visiblePlaceIndices(). */
         var PLACES = [
           { label: "Burnaby Lake Regional Park", venue: "Burnaby Lake", address: "4519 Piper Ave", locality: "Burnaby", region: "BC", lat: 49.2442, lng: -122.9359 },
           { label: "Deer Lake Park", venue: "Deer Lake", address: "5435 Sperling Ave", locality: "Burnaby", region: "BC", lat: 49.23556, lng: -122.96555 },
@@ -1631,8 +1628,10 @@
            Every place summary, marker detail and mushroom row on the map
            is built from these diary entries — the same entries shown in
            the Journal. Adding a diary entry adds it here first, and the
-           map re-renders from this list. Places are matched to the three
-           pinned parks above (placeIndex); "home" finds join the map's
+           map re-renders from this list. Places are matched to the known
+           parks above (placeIndex), and only places that at least one
+           entry names are shown on the map at all — a known park with
+           no journal entry gets no pin and no list row. "home" finds join the map's
            mushroom list with no pin, and a brand-new place joins the map
            only once its lookup finds it. An entry whose place is blank
            or written in a way that can't be a real place (kind "none"),
@@ -1650,6 +1649,27 @@
 
         function entriesAtPlace(i) {
           return JOURNAL_ENTRIES.filter(function (e) { return e.placeKind === "place" && e.placeIndex === i; });
+        }
+
+        /* The PLACES indices that belong on the map: exactly the
+           places at least one journal entry names, in registry
+           order. Every map surface — the pins handed to the map
+           library, the By place list, the home-page teaser markers
+           and the pin numbers in the By mushroom panel — is built
+           from this list, so a place with no journal entry never
+           appears anywhere on the map. */
+        function visiblePlaceIndices() {
+          var out = [];
+          PLACES.forEach(function (place, i) {
+            if (entriesAtPlace(i).length) out.push(i);
+          });
+          return out;
+        }
+        /* The number printed on a place's pin: its position among
+           the places actually shown, not its registry index. */
+        function placeDisplayNumber(i) {
+          var pos = visiblePlaceIndices().indexOf(i);
+          return pos === -1 ? null : pos + 1;
         }
 
         /* ---------- Many mushrooms in one journal entry ----------
@@ -2068,32 +2088,16 @@
           '</g>' +
         '</svg>';
 
-        /* About-the-spot text for pinned places with no diary entry yet.
-           As soon as a diary entry names the place, the entry takes over. */
-        var SPOT_NOTES = [
-          "Burnaby Lake Regional Park is one of my favourite exploring spots — trails through tall trees, a lake to walk around, and shady, damp corners where fungi love to hide after rainy days. No journal entry from here yet — check back after our next walk!",
-          "Deer Lake Park is one of my favourite exploring spots — there are trails through tall trees, a lake to walk around, and lots of shady, damp corners where fungi love to hide after rainy days. No journal entry from here yet — check back after our next walk!",
-          "Central Park has giant trees and soft forest paths right in the middle of the city. It is a great place to look for fungi on old logs and under ferns. No journal entry from here yet — check back after our next walk!"
-        ];
-
+        /* Detail for one place on the map. Only places with journal
+           entries are ever shown, so a place with none has no detail
+           to build and returns null. */
         function buildDetail(i) {
           var place = PLACES[i];
           var finds = entriesAtPlace(i);
+          if (!place || !finds.length) return null;
           /* Expanded: every mushroom in every entry at this place. */
           var expandedFinds = [];
           finds.forEach(function (fe) { expandEntryMushrooms(fe).forEach(function (x) { expandedFinds.push(x); }); });
-          if (!finds.length) {
-            return {
-              kind: "spot",
-              found: "Exploring spot: " + place.label,
-              name: place.venue,
-              sci: null,
-              warning: false,
-              showDiagram: false,
-              finds: expandedFinds,
-              notes: SPOT_NOTES[i] || "No journal entry from here yet — check back after our next walk!"
-            };
-          }
           var e = finds[0];
           var eMushrooms = entryMushrooms(e);
           var notes = e.note;
@@ -2132,7 +2136,9 @@
         var detailPanel = document.getElementById("detail-panel");
         var placeRows = Array.prototype.slice.call(document.querySelectorAll(".place-row"));
         var mapHandle = null;
-        var selectedIndex = 0;
+        /* PLACES index of the selected place, or null when no place
+           has a journal entry yet (so nothing is on the map). */
+        var selectedIndex = null;
         /* The interactive map is a live canvas: once its view has been
            hidden (the reader went off to write a journal entry, say) or
            the journal data under it has changed, the mounted map can
@@ -2206,29 +2212,77 @@
           });
         });
 
-        function renderPlaceSubs() {
-          placeRows.forEach(function (row, i) {
-            var sub = row.querySelector(".pl-sub");
-            if (!sub) return;
-            var finds = entriesAtPlace(i);
+        /* The By place list: one row per place a journal entry
+           names, numbered to match the pins. Places with no journal
+           entry are not listed at all. */
+        function renderPlaceList() {
+          var listEl = document.getElementById("place-list");
+          if (!listEl) return;
+          var visible = visiblePlaceIndices();
+          listEl.innerHTML = "";
+          if (!visible.length) {
+            listEl.innerHTML = '<p class="place-mushrooms-empty">No places on the map yet — a place appears here only after a journal entry names it.</p>';
+            placeRows = [];
+            return;
+          }
+          visible.forEach(function (i, pos) {
+            var place = PLACES[i];
             var expanded = [];
-            finds.forEach(function (e) { expandEntryMushrooms(e).forEach(function (x) { expanded.push(x); }); });
+            entriesAtPlace(i).forEach(function (e) { expandEntryMushrooms(e).forEach(function (x) { expanded.push(x); }); });
+            var subText;
+            var ariaLabel;
             if (expanded.length === 1) {
-              sub.textContent = expanded[0].name + " found here — " + expanded[0].dateLabel;
-              row.setAttribute("aria-label", PLACES[i].venue + " — " + expanded[0].name + " found here, " + expanded[0].dateLabel);
+              subText = expanded[0].name + " found here — " + expanded[0].dateLabel;
+              ariaLabel = place.venue + " — " + expanded[0].name + " found here, " + expanded[0].dateLabel;
             } else if (expanded.length > 1) {
               var names = [];
               expanded.forEach(function (e) { if (names.indexOf(e.name) === -1) names.push(e.name); });
-              sub.textContent = names.join(" · ") + " — " + expanded.length + " finds here";
-              row.setAttribute("aria-label", PLACES[i].venue + " — mushrooms found here: " + names.join(", ") + " (" + expanded.length + " finds)");
+              subText = names.join(" · ") + " — " + expanded.length + " finds here";
+              ariaLabel = place.venue + " — mushrooms found here: " + names.join(", ") + " (" + expanded.length + " finds)";
             } else {
-              sub.textContent = PLACES[i].label + " — an exploring spot";
-              row.setAttribute("aria-label", PLACES[i].venue + " — an exploring spot, no mushrooms from the journal here yet");
+              subText = place.label + " — a journal entry is from here";
+              ariaLabel = place.venue + " — a journal entry is from here";
             }
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "place-row" + (i === selectedIndex ? " map-selected" : "");
+            btn.setAttribute("data-place", String(i));
+            btn.setAttribute("aria-label", ariaLabel);
+            btn.innerHTML = '<span class="num">' + (pos + 1) + '</span><span><span class="pl-name">' + escapeHtml(place.venue) + '</span><span class="pl-sub">' + escapeHtml(subText) + '</span></span>';
+            btn.addEventListener("click", function () { selectPlace(i, false); });
+            listEl.appendChild(btn);
           });
+          placeRows = Array.prototype.slice.call(listEl.querySelectorAll(".place-row"));
+        }
+
+        /* Home-page teaser: a park's marker shows only once a journal
+           entry names that park, and the line under the scene names
+           exactly the places on the map. */
+        function renderTeaserMarkers() {
+          Array.prototype.forEach.call(document.querySelectorAll(".teaser-marker"), function (btn) {
+            var i = parseInt(btn.getAttribute("data-goto-map"), 10);
+            btn.hidden = !entriesAtPlace(i).length;
+          });
+          var textEl = document.getElementById("teaser-places-text");
+          if (!textEl) return;
+          var names = visiblePlaceIndices().map(function (i) { return PLACES[i].venue; });
+          textEl.textContent = names.length
+            ? names.join(" · ") + " — open the full map to see every find."
+            : "No places on the map yet — a place gets a marker only after a journal entry names it.";
         }
 
         function renderDetail(i) {
+          var visible = visiblePlaceIndices();
+          if (!visible.length) {
+            selectedIndex = null;
+            detailPanel.innerHTML = '<div class="d-body"><p class="found-line">Nothing on the map yet</p><h2>No places with journal entries yet</h2><p>A place appears on this map only after a journal entry names it. Places with no journal entry are not shown — no pin and no list row.</p></div>';
+            placeRows.forEach(function (row) { row.classList.remove("map-selected"); });
+            return;
+          }
+          /* Never show a place with no journal entry: if the asked-for
+             place has none (or none was asked for), show the first
+             place that does. */
+          if (visible.indexOf(i) === -1) i = visible[0];
           selectedIndex = i;
           var d = buildDetail(i);
           var place = PLACES[i];
@@ -2261,9 +2315,7 @@
              one shown at the top of this panel. Each journal entry
              at the place gets its own line (name, scientific name
              when there is one, and the date it was found), newest
-             first, in the same order as entriesAtPlace. A place
-             with no journal entry yet says so instead of leaving
-             the reader to guess. */
+             first, in the same order as entriesAtPlace. */
           var findsHere = d.finds || [];
           html += '<div class="place-mushrooms">';
           html += '<h3 class="place-mushrooms-title">Mushrooms found at ' + escapeHtml(place.venue) + (findsHere.length ? ' — ' + findsHere.length + (findsHere.length === 1 ? ' find' : ' finds') : '') + '</h3>';
@@ -2285,10 +2337,10 @@
             });
             html += '</div>';
           } else {
-            html += '<p class="place-mushrooms-empty">No mushrooms from the journal here yet — this is an exploring spot. The first find here will be listed on this page.</p>';
+            html += '<p class="place-mushrooms-empty">No mushroom names are recorded for this place yet.</p>';
           }
           html += '</div>';
-          html += '<div class="field-notes"><h3>' + (d.kind === "find" ? "YF&rsquo;s field notes" : "About this spot") + '</h3><p>' + escapeHtml(d.notes) + '</p></div>';
+          html += '<div class="field-notes"><h3>YF&rsquo;s field notes</h3><p>' + escapeHtml(d.notes) + '</p></div>';
           if (d.journalId) html += cardActionsHtml({ journalId: d.journalId, name: d.name, source: d.source });
           var dirUrl = (window.MapHelpers && MapHelpers.mapsDirectionsUrl) ? MapHelpers.mapsDirectionsUrl(place) : null;
           if (dirUrl) {
@@ -2298,24 +2350,26 @@
           }
           html += '</div>';
           detailPanel.innerHTML = html;
-          placeRows.forEach(function (row, r) {
-            row.classList.toggle("map-selected", r === i);
+          placeRows.forEach(function (row) {
+            row.classList.toggle("map-selected", parseInt(row.getAttribute("data-place"), 10) === i);
           });
+        }
+
+        /* Tell the map library which pin to select. The library only
+           ever receives the places with journal entries, so it counts
+           pins by their position in that shorter list — translate the
+           PLACES index to that position here (null clears it). */
+        function selectMapPlace(placeIndex) {
+          if (!mapHandle || typeof mapHandle.selectPlace !== "function") return;
+          var pos = (placeIndex === null || placeIndex === undefined) ? -1 : visiblePlaceIndices().indexOf(placeIndex);
+          try { mapHandle.selectPlace(pos === -1 ? null : pos); } catch (e) { /* map may not be ready */ }
         }
 
         function selectPlace(i, fromMap) {
           if (fromMap && typeof mapMode !== "undefined" && mapMode === "species") setMapMode("place");
           renderDetail(i);
-          if (!fromMap && mapHandle && typeof mapHandle.selectPlace === "function") {
-            try { mapHandle.selectPlace(i); } catch (e) { /* map may not be ready */ }
-          }
+          if (!fromMap) selectMapPlace(selectedIndex);
         }
-
-        placeRows.forEach(function (row) {
-          row.addEventListener("click", function () {
-            selectPlace(parseInt(row.getAttribute("data-place"), 10), false);
-          });
-        });
 
         /* ---------- Browse by mushroom (species) ----------
            Built from the map's entries only (mapEntries): journal
@@ -2546,7 +2600,7 @@
               renderSpecies(selectedSpecies);
             } else {
               speciesHighlightIndices = [];
-              mapHandle.selectPlace(selectedIndex);
+              selectMapPlace(selectedIndex);
             }
           } catch (e) { /* map may not be ready */ }
         }
@@ -2586,9 +2640,9 @@
             html += '<p class="sci-line">Scientific name: <span class="sci">' + escapeHtml(g.sciList.join(", ")) + '</span></p>';
           }
           if (g.placeIndices.length > 1) {
-            html += '<p class="species-highlight-note">All ' + g.placeIndices.length + ' places where this mushroom was found are highlighted on the map at the same time — look for the pins with the gold rings (pins ' + g.placeIndices.map(function (p) { return p + 1; }).join(", ") + ').</p>';
+            html += '<p class="species-highlight-note">All ' + g.placeIndices.length + ' places where this mushroom was found are highlighted on the map at the same time — look for the pins with the gold rings (pins ' + g.placeIndices.map(function (p) { return placeDisplayNumber(p); }).join(", ") + ').</p>';
           } else if (g.placeIndices.length === 1) {
-            html += '<p class="species-highlight-note">Its place on the map is highlighted with a gold ring — pin ' + (g.placeIndices[0] + 1) + '.</p>';
+            html += '<p class="species-highlight-note">Its place on the map is highlighted with a gold ring — pin ' + placeDisplayNumber(g.placeIndices[0]) + '.</p>';
           } else {
             html += '<p class="species-highlight-note">This mushroom has no pin on the map — it was grown at home — so no pin is highlighted.</p>';
           }
@@ -2598,7 +2652,7 @@
             var pinned = p.placeIndex !== null;
             html += '<div class="species-place-item' + (pinned ? " is-highlighted" : "") + '">';
             if (pinned) {
-              html += '<span class="sp-pin-num is-on" aria-hidden="true"><span>' + (p.placeIndex + 1) + '</span></span>';
+              html += '<span class="sp-pin-num is-on" aria-hidden="true"><span>' + placeDisplayNumber(p.placeIndex) + '</span></span>';
             } else if (p.isHome) {
               html += '<span class="sp-pin-home" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>';
             } else {
@@ -2691,11 +2745,8 @@
              with no pinned place clears the map's selection instead,
              so a previous mushroom's pins don't stay lit. */
           var mapViewEl = document.getElementById("view-map");
-          if (mapHandle && typeof mapHandle.selectPlace === "function" && mapViewEl && !mapViewEl.hidden) {
-            try {
-              if (speciesHighlightIndices.length) mapHandle.selectPlace(speciesHighlightIndices[0]);
-              else mapHandle.selectPlace(null);
-            } catch (e) { /* map may not be ready */ }
+          if (mapHandle && mapViewEl && !mapViewEl.hidden) {
+            selectMapPlace(speciesHighlightIndices.length ? speciesHighlightIndices[0] : null);
           }
         }
 
@@ -2705,10 +2756,17 @@
            must never take down the others, or the journal entry whose
            submission triggered this refresh. */
         function refreshMapFromJournal() {
-          try { renderPlaceSubs(); } catch (e) { /* keep the rest of the map working */ }
+          try { renderPlaceList(); } catch (e) { /* keep the rest of the map working */ }
+          try { renderTeaserMarkers(); } catch (e) { /* keep the rest of the map working */ }
           try { renderSpeciesList(); } catch (e) { /* keep the rest of the map working */ }
           try { renderDetail(selectedIndex); } catch (e) { /* keep the rest of the map working */ }
           try { renderSpecies(selectedSpecies); } catch (e) { /* keep the rest of the map working */ }
+          /* If the map is on screen and the journal under it changed
+             (an entry was deleted from the detail panel, say), remount
+             it now so its pins match — a place whose last entry went
+             away must lose its pin right away, not on the next visit. */
+          var mv = document.getElementById("view-map");
+          if (mv && !mv.hidden && mapStale) { try { mountMap(); } catch (e) { /* fallback stays visible */ } }
         }
 
         /* ---------- Geocoding: pins from each entry's own place ----------
@@ -2783,21 +2841,6 @@
           geocodeInFlight[key] = task;
           return task;
         }
-        function rebuildPlaceRows() {
-          var listEl = document.getElementById("place-list");
-          if (!listEl) return;
-          listEl.innerHTML = "";
-          PLACES.forEach(function (place, i) {
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "place-row" + (i === selectedIndex ? " map-selected" : "");
-            btn.setAttribute("data-place", String(i));
-            btn.innerHTML = '<span class="num">' + (i + 1) + '</span><span><span class="pl-name">' + escapeHtml(place.venue) + '</span><span class="pl-sub"></span></span>';
-            btn.addEventListener("click", function () { selectPlace(i, false); });
-            listEl.appendChild(btn);
-          });
-          placeRows = Array.prototype.slice.call(listEl.querySelectorAll(".place-row"));
-        }
         function applyGeocodedPlace(text, coords) {
           var key = normalizePlaceKey(text);
           var known = matchDiaryPlace(text, "");
@@ -2831,12 +2874,11 @@
             }
           }
           PLACES.push({ label: text, venue: text, address: "", locality: "Burnaby", region: "BC", lat: coords.lat, lng: coords.lng });
-          if (typeof SPOT_NOTES !== "undefined" && SPOT_NOTES.length < PLACES.length) SPOT_NOTES.push(null);
           var newIndex = PLACES.length - 1;
           JOURNAL_ENTRIES.forEach(function (e) {
             if (normalizePlaceKey(e.placeText) === key) { e.placeKind = "place"; e.placeIndex = newIndex; }
           });
-          rebuildPlaceRows();
+          renderPlaceList();
         }
         function scheduleGeocodeRefresh() {
           var runId = ++geocodeRunId;
@@ -2897,10 +2939,10 @@
                at. A park counts even when its lookup failed this
                time, because its pin is on the map either way; a place
                that could not be pinpointed is reported separately
-               instead of being silently dropped from the count, and
-               pins with no journal entry (exploring spots) are named
-               as the rest of the total, so the number always matches
-               what a reader can count in the list beside the map. */
+               instead of being silently dropped from the count, so the
+               number always matches what a reader can count in the
+               list beside the map — places with no journal entry are
+               not on the map and are not counted. */
             var locatedIdx = {};
             var unlocatedKeys = {};
             JOURNAL_ENTRIES.forEach(function (e) {
@@ -2910,15 +2952,12 @@
             });
             var located = Object.keys(locatedIdx).length;
             var unlocated = Object.keys(unlocatedKeys).length;
-            var exploring = 0;
-            PLACES.forEach(function (p, i) { if (!entriesAtPlace(i).length) exploring++; });
             if (located > 0) {
               var msg = located + (located === 1 ? " place" : " places") + " from your journal entries " + (located === 1 ? "is" : "are") + " on the map. Tap a pin to see the mushroom name and the date it was found.";
               if (unlocated > 0) msg += " " + unlocated + (unlocated === 1 ? " place" : " places") + " from your entries couldn\u2019t be found, so " + (unlocated === 1 ? "it counts" : "they count") + " as having no location — " + (unlocated === 1 ? "that entry is" : "those entries are") + " in the journal only and not on this map at all.";
-              if (exploring > 0) msg += " The map shows " + PLACES.length + (PLACES.length === 1 ? " pin" : " pins") + " in total — the other " + exploring + (exploring === 1 ? " is an exploring spot" : " are exploring spots") + " with no journal entry yet.";
               setStatus(msg);
             } else if (unlocated > 0) {
-              setStatus("None of the places in your journal entries could be found, so those entries count as having no location — they stay in the journal only and are not on this map. The map is showing the Burnaby parks below.");
+              setStatus("None of the places in your journal entries could be found, so those entries count as having no location — they stay in the journal only and are not on this map. No place pins are shown until a journal entry names a place that can be found.");
             } else {
               setStatus("No outdoor places to locate yet — finds grown at home stay in the mushroom list with no pin, and entries with no location stay in the journal only.");
             }
@@ -3181,8 +3220,8 @@
             if (fallback) fallback.hidden = true;
             if (typeof mapMode !== "undefined" && mapMode === "species") {
               try { renderSpecies(selectedSpecies); } catch (e) { /* ignore */ }
-            } else if (typeof mapHandle.selectPlace === "function") {
-              try { mapHandle.selectPlace(selectedIndex); } catch (e) { /* ignore */ }
+            } else {
+              selectMapPlace(selectedIndex);
             }
             return;
           }
@@ -3202,26 +3241,44 @@
           el.style.display = "";
           if (fallback) fallback.hidden = true;
           var gen = ++mapGeneration;
-          try {
-            mapHandle = MapHelpers.mountMap(el, {
-              places: PLACES,
-              baseStyle: "light",
-              marker: function (_place, index, selected) {
-                /* The map library itself tracks only one selected
-                   place, but in By-mushroom mode every place where the
-                   selected mushroom was found must be highlighted at
-                   once — so a pin also gets the gold-ring style when
-                   its index is in speciesHighlightIndices. The library
-                   re-runs this callback for every pin whenever the
-                   selection changes, and renderSpecies sets the list
-                   before it changes the selection. */
-                var highlighted = selected || (typeof mapMode !== "undefined" && mapMode === "species" && speciesHighlightIndices.indexOf(index) !== -1);
-                return '<div class="pin' + (highlighted ? " pin--on" : "") + '"><span>' + (index + 1) + "</span></div>";
-              },
-              onSelectPlace: function (index) {
-                if (index !== null && index !== undefined) selectPlace(index, true);
+          /* Only the places a journal entry names get a pin. The
+             library counts these pins from 0 in the order given, so
+             visibleIndices translates between its pin positions and
+             PLACES indices in both callbacks below. The map is
+             remounted (mapStale) whenever the journal changes, so
+             this list cannot go out of date while it is on screen. */
+          var visibleIndices = visiblePlaceIndices();
+          var mapOptions = {
+            places: visibleIndices.map(function (i) { return PLACES[i]; }),
+            baseStyle: "light",
+            marker: function (_place, index, selected) {
+              /* The map library itself tracks only one selected
+                 place, but in By-mushroom mode every place where the
+                 selected mushroom was found must be highlighted at
+                 once — so a pin also gets the gold-ring style when
+                 its PLACES index is in speciesHighlightIndices. The
+                 library re-runs this callback for every pin whenever
+                 the selection changes, and renderSpecies sets the
+                 list before it changes the selection. The number on
+                 the pin is its position among the shown places. */
+              var placeIndex = visibleIndices[index];
+              var highlighted = selected || (typeof mapMode !== "undefined" && mapMode === "species" && speciesHighlightIndices.indexOf(placeIndex) !== -1);
+              return '<div class="pin' + (highlighted ? " pin--on" : "") + '"><span>' + (index + 1) + "</span></div>";
+            },
+            onSelectPlace: function (index) {
+              if (index !== null && index !== undefined && visibleIndices[index] !== undefined) {
+                selectPlace(visibleIndices[index], true);
               }
-            }, function () {
+            }
+          };
+          if (!visibleIndices.length) {
+            /* No journal entry names a place yet: show Burnaby with
+               no pins at all, rather than the library's world view. */
+            mapOptions.center = { lat: 49.238, lng: -122.97 };
+            mapOptions.zoom = 12;
+          }
+          try {
+            mapHandle = MapHelpers.mountMap(el, mapOptions, function () {
               /* Fatal error from the map library. If a newer mount has
                  already taken over, this stale callback must not touch
                  it — just step aside. */
@@ -3253,13 +3310,13 @@
           /* In By-mushroom mode, re-apply the mushroom's own places so
              the fresh map highlights all of them at once. renderSpecies
              is guarded to only poke the map while this view is visible,
-             which it is — mountMap only runs on entry to the Map view.
+             which it is — mountMap only runs while the Map view is shown.
              Selecting a single place first would light the wrong pin
              in this mode, so it only happens in By-place mode. */
           if (typeof mapMode !== "undefined" && mapMode === "species") {
             try { renderSpecies(selectedSpecies); } catch (e) { /* ignore */ }
-          } else if (typeof mapHandle.selectPlace === "function") {
-            try { mapHandle.selectPlace(selectedIndex); } catch (e) { /* ignore */ }
+          } else {
+            selectMapPlace(selectedIndex);
           }
         }
 
@@ -3533,7 +3590,10 @@
 
         Array.prototype.forEach.call(document.querySelectorAll("[data-goto-map]"), function (btn) {
           btn.addEventListener("click", function () {
-            goToMap(parseInt(btn.getAttribute("data-goto-map"), 10));
+            /* A marker carries its place index; the plain "open the
+               map" buttons carry none and keep the current selection. */
+            var placeIndex = parseInt(btn.getAttribute("data-goto-map"), 10);
+            goToMap(isNaN(placeIndex) ? undefined : placeIndex);
           });
         });
 
