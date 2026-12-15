@@ -211,6 +211,14 @@
       .full-entry { border-top: 2px dashed var(--line); margin-top: 18px; padding-top: 16px; }
       .full-entry p { margin: 0 0 12px; }
       .full-entry h4 { font-family: "Baloo 2", sans-serif; margin: 0 0 8px; font-size: 1.12rem; }
+      /* YouTube video embedded in a journal entry: a responsive
+         16:9 player that never autoplays — it only plays when a
+         reader taps it. */
+      .youtube-embed { position: relative; aspect-ratio: 16 / 9; margin: 14px 0 4px; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); background: #000; }
+      .youtube-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+      .diary-form .youtube-status { margin: 0; font-weight: 800; font-size: 0.95rem; }
+      .diary-form .youtube-status.yt-ok { color: var(--green-deep); }
+      .diary-form .youtube-status.yt-bad { color: var(--danger-ink); }
       .read-link {
         margin-top: 18px; display: inline-flex; align-items: center; gap: 8px;
         font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.05rem;
@@ -1374,6 +1382,12 @@
               <input type="url" id="diary-photo-url" name="photoUrl" placeholder="https://… paste a link to a photo" autocomplete="off" inputmode="url" />
               <p class="field-hint">Have a photo of this mushroom somewhere online? Paste its link here and it becomes this entry&rsquo;s photo, shown on the journal card and on the map. An uploaded photo above wins over the link. This link also appears in the story&rsquo;s Insert photo picker below, so you can place the same photo inside the story text too.</p>
             </div>
+            <div class="field">
+              <label for="diary-youtube-url">YouTube video link <span class="optional">(optional)</span></label>
+              <input type="url" id="diary-youtube-url" name="youtubeUrl" placeholder="https://www.youtube.com/watch?v=… or https://youtu.be/…" autocomplete="off" inputmode="url" aria-describedby="diary-youtube-hint diary-youtube-status" />
+              <p class="field-hint" id="diary-youtube-hint">Paste a normal YouTube link and the video plays right inside this journal entry — no uploading, and readers don&rsquo;t leave the site. A video set to &ldquo;unlisted&rdquo; on YouTube works; a &ldquo;private&rdquo; one won&rsquo;t play here. Leave this blank for no video, or clear it while editing to remove the video.</p>
+              <p class="youtube-status" id="diary-youtube-status" role="status" hidden></p>
+            </div>
             <div class="field full">
               <label for="diary-note">Short note — what did they look like?</label>
               <textarea id="diary-note" name="note" required placeholder="e.g. I spotted three small brown caps under a big cedar tree, right after the rain stopped. If you found more than one kind, describe them all here!"></textarea>
@@ -1438,7 +1452,7 @@
         <div class="map-head">
           <div>
             <h1>YF&rsquo;s Fungi Map of Burnaby</h1>
-            <p>Everything on this map comes straight from my journal entries — the place written in each entry is looked up on the map and pinned where the mushrooms were found. One journal can list many mushrooms from the same walk, and every one of them appears here. An entry only appears here when it has a real place that can be found: an entry with no place written, or with a place that can&rsquo;t be found, has no location and stays in the journal only — it is not on this map. A place with no journal entry does not appear on this map at all — no pin and no list row. Tap a pin to see the mushrooms&rsquo; names and the date they were found. Look two ways: pick a <strong>place</strong> to see what I found there — or pick a <strong>mushroom</strong> to see where I found it. In the mushroom list, entries with the same name or the same scientific name are grouped together: the big number on each row shows how many different places that mushroom was found in, and picking a mushroom lights up <strong>all</strong> of its places on the map at the same time.</p>
+            <p>Every pin on this map comes from a journal entry — the place written in the entry is where the mushrooms were found. Tap a pin to see what was found there and when. Or pick a mushroom to light up every place it was found; the number shows how many places that is.</p>
           </div>
         </div>
 
@@ -1895,6 +1909,66 @@
           }).join("");
         }
 
+        /* ---------- YouTube video in a journal entry ----------
+           The family pastes a normal YouTube link in the editor; only
+           the 11-character video ID is kept. It rides inside the
+           existing story text as an empty marker paragraph
+           (<p data-youtube-id="…"></p>) appended at save time, so no
+           database column or SQL is needed and old entries — which
+           have no marker — render exactly as before. The marker is
+           stripped back out when an entry is loaded (the ID lives on
+           entry.youtubeId) and the story sanitizer would drop it
+           anyway, so it never shows as text. Playback uses the
+           youtube-nocookie embed domain and never autoplays. */
+        var YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+        var YOUTUBE_MARKER_RE = /<p[^>]*\bdata-youtube-id="([A-Za-z0-9_-]{11})"[^>]*>\s*<\/p>/gi;
+        function parseYouTubeId(raw) {
+          var text = String(raw || "").trim();
+          if (!text) return "";
+          if (YOUTUBE_ID_RE.test(text)) return text;
+          var candidate = text;
+          if (!/^https?:\/\//i.test(candidate)) candidate = "https://" + candidate;
+          var parsed;
+          try { parsed = new URL(candidate); } catch (e) { return ""; }
+          if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+          var host = parsed.hostname.toLowerCase();
+          var id = "";
+          if (host === "youtu.be") {
+            id = parsed.pathname.split("/").filter(Boolean)[0] || "";
+          } else if (host === "youtube.com" || /\.youtube\.com$/.test(host) ||
+                     host === "youtube-nocookie.com" || /\.youtube-nocookie\.com$/.test(host)) {
+            if (parsed.pathname === "/watch") {
+              id = parsed.searchParams.get("v") || "";
+            } else {
+              var seg = parsed.pathname.split("/").filter(Boolean);
+              if (seg.length >= 2 && (seg[0] === "shorts" || seg[0] === "live" || seg[0] === "embed" || seg[0] === "v")) id = seg[1];
+            }
+          }
+          return YOUTUBE_ID_RE.test(id) ? id : "";
+        }
+        function youtubeIdFromStory(story) {
+          var match = /<p[^>]*\bdata-youtube-id="([A-Za-z0-9_-]{11})"[^>]*>\s*<\/p>/i.exec(String(story || ""));
+          return match ? match[1] : "";
+        }
+        function stripYouTubeMarker(story) {
+          return String(story || "").replace(YOUTUBE_MARKER_RE, "").trim();
+        }
+        function storyWithYouTubeId(story, youtubeId) {
+          var base = stripYouTubeMarker(story);
+          if (!youtubeId) return base;
+          /* A plain-text story becomes paragraphs first, so adding
+             the marker never changes how the words themselves render. */
+          if (base && !isRichStory(base)) base = plainStoryToHtml(base);
+          return base + '<p data-youtube-id="' + youtubeId + '"></p>';
+        }
+        function youtubeEmbedHtml(youtubeId, entryName) {
+          if (!youtubeId || !YOUTUBE_ID_RE.test(youtubeId)) return "";
+          var src = "https://www.youtube-nocookie.com/embed/" + youtubeId + "?rel=0";
+          return '<div class="youtube-embed"><iframe src="' + src + '" title="YouTube video for the journal entry: ' +
+            escapeHtml(entryName || "this find") + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ' +
+            'allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+        }
+
         /* An entry's photo set: the photos array (jsonb) when it has
            anything in it, otherwise the single photo_url wrapped in
            an array — so entries saved before multi-photo support (and
@@ -1936,6 +2010,8 @@
              for the legacy single-mushroom case exactly as before. */
           var matchSafety = mushrooms.length === 1 ? mushrooms[0].safety : (mushrooms.some(function (m) { return m.safety === "home"; }) && !row.place ? "home" : safety);
           var matched = matchDiaryPlace(row.place, matchSafety);
+          var youtubeId = youtubeIdFromStory(row.story);
+          var cleanStory = stripYouTubeMarker(row.story);
           var photos = entryPhotosFromRow(row);
           var photo = photos.length ? photos[0] : null;
           var displayName = combinedMushroomTitle(mushrooms);
@@ -1958,9 +2034,10 @@
             photoAlt: photo ? ("Photo of " + (displayName || "a mushroom") + ", from the link added with this journal entry") : "",
             photoCaption: photo ? ("Photo of " + (displayName || "a mushroom") + " — the link pasted in when this entry was written.") : "",
             note: row.note || "",
-            storyRaw: row.story || "",
-            storyHtml: (row.story && isRichStory(row.story)) ? sanitizeStoryHtml(row.story) : "",
-            storyParas: splitStoryParas(row.story)
+            youtubeId: youtubeId,
+            storyRaw: cleanStory,
+            storyHtml: (cleanStory && isRichStory(cleanStory)) ? sanitizeStoryHtml(cleanStory) : "",
+            storyParas: splitStoryParas(cleanStory)
           };
         }
 
@@ -3675,15 +3752,17 @@
           var cardPhotos = (entry.photos && entry.photos.length) ? entry.photos : (entry.photo ? [entry.photo] : []);
           var richHtml = storyHtmlOf(entry);
           var hasStory = !!(richHtml || (entry.storyParas && entry.storyParas.length));
-          if (hasStory) {
+          var videoHtml = youtubeEmbedHtml(entry.youtubeId || youtubeIdFromStory(entry.storyRaw), entry.name);
+          if (hasStory || videoHtml) {
             html += '<div class="full-entry"' + (fullOpen ? '' : ' id="' + entryId + '" hidden') + '><h4>The full entry</h4>';
             if (richHtml) {
               html += '<div class="rich-story">' + richHtml + '</div>';
-            } else {
+            } else if (entry.storyParas) {
               entry.storyParas.forEach(function (para) {
                 html += '<p>' + escapeHtml(para) + '</p>';
               });
             }
+            html += videoHtml;
             /* The card itself shows only the cover photo (on the
                left); the whole photo set lives here in the full
                entry as a tap-to-swap gallery. */
@@ -3747,6 +3826,33 @@
 
         if (diaryForm) {
           var diaryDateInput = document.getElementById("diary-date");
+          var diaryYouTubeInput = document.getElementById("diary-youtube-url");
+          var diaryYouTubeStatus = document.getElementById("diary-youtube-status");
+          /* Live feedback while pasting: confirm a recognised video,
+             or say plainly that the link isn't a YouTube video link
+             (the save check below rejects it the same way). */
+          function updateYouTubeStatus() {
+            if (!diaryYouTubeInput || !diaryYouTubeStatus) return;
+            var raw = diaryYouTubeInput.value.trim();
+            if (!raw) {
+              diaryYouTubeStatus.hidden = true;
+              diaryYouTubeStatus.textContent = "";
+              diaryYouTubeStatus.className = "youtube-status";
+              diaryYouTubeInput.removeAttribute("aria-invalid");
+              return;
+            }
+            if (parseYouTubeId(raw)) {
+              diaryYouTubeStatus.textContent = "\u2713 Video recognised \u2014 it will play inside this journal entry.";
+              diaryYouTubeStatus.className = "youtube-status yt-ok";
+              diaryYouTubeInput.removeAttribute("aria-invalid");
+            } else {
+              diaryYouTubeStatus.textContent = "That doesn\u2019t look like a YouTube video link yet \u2014 paste a link like https://www.youtube.com/watch?v=\u2026 or https://youtu.be/\u2026";
+              diaryYouTubeStatus.className = "youtube-status yt-bad";
+              diaryYouTubeInput.setAttribute("aria-invalid", "true");
+            }
+            diaryYouTubeStatus.hidden = false;
+          }
+          if (diaryYouTubeInput) diaryYouTubeInput.addEventListener("input", updateYouTubeStatus);
           function setDiaryToday() {
             var now = new Date();
             var mm = String(now.getMonth() + 1); if (mm.length < 2) mm = "0" + mm;
@@ -4683,6 +4789,7 @@
             setFormMushrooms([{ name: "", sci: "", safety: "unsure" }]);
             clearSelectedPhotos();
             clearStoryEditor();
+            updateYouTubeStatus();
             setDiaryToday();
             setUploadStatus("");
             if (diaryError) diaryError.classList.remove("show");
@@ -4708,6 +4815,10 @@
             setFormMushrooms(entryMushrooms(entry));
             document.getElementById("diary-place").value = entry.placeText || "";
             document.getElementById("diary-note").value = entry.note || "";
+            if (diaryYouTubeInput) {
+              diaryYouTubeInput.value = entry.youtubeId ? "https://www.youtube.com/watch?v=" + entry.youtubeId : "";
+              updateYouTubeStatus();
+            }
             setStoryEditorFromEntry(entry);
             photoItems = entryPhotosOf(entry).map(function (u) { return { file: null, url: u }; });
             renderPhotoPreviews();
@@ -4807,6 +4918,28 @@
                 return;
               }
             }
+
+            /* YouTube video link (optional): only a real YouTube video
+               link is accepted — watch, youtu.be, Shorts, live or embed
+               URLs all work. Anything else is rejected here with a
+               clear message instead of being saved broken. The video
+               ID then rides inside the story text (see
+               storyWithYouTubeId), so saving needs no new database
+               column; clearing the box while editing removes it. */
+            var youtubeRaw = diaryYouTubeInput ? diaryYouTubeInput.value.trim() : "";
+            var youtubeId = parseYouTubeId(youtubeRaw);
+            if (youtubeRaw && !youtubeId) {
+              diaryError.textContent = "That YouTube link doesn’t look right — it isn’t a YouTube video link, so nothing was saved. Paste a link like https://www.youtube.com/watch?v=… or https://youtu.be/… (Shorts links work too), or clear the YouTube video link box to save without a video.";
+              diaryError.classList.add("show");
+              updateYouTubeStatus();
+              if (diaryYouTubeInput) {
+                diaryYouTubeInput.scrollIntoView({ behavior: "smooth", block: "center" });
+                diaryYouTubeInput.focus();
+              }
+              return;
+            }
+            var storyToSave = storyWithYouTubeId(story, youtubeId);
+            var videoNote = youtubeId ? " The YouTube video plays right inside the entry." : "";
             diaryError.classList.remove("show");
 
             var submitBtn = diaryForm.querySelector('button[type="submit"]');
@@ -4853,7 +4986,7 @@
                 place: place,
                 safety_tag: firstMushroom.safety,
                 note: note,
-                story: story ? story : null,
+                story: storyToSave ? storyToSave : null,
                 passcode: enteredPasscode,
                 approved: true,
                 mushrooms: formMushrooms
@@ -4917,8 +5050,8 @@
                 var mushroomCountNote = formMushrooms.length > 1 ? " It records " + formMushrooms.length + " mushrooms from this walk." : "";
                 var droppedNote = mushroomsDroppedOnSave ? " Heads-up: the database doesn't have the mushrooms list column yet, so only the first mushroom (" + firstMushroom.name + ") could be stored this time — add a jsonb column named mushrooms to diary_entries in Supabase to keep all of them." : "";
                 if (successText) successText.textContent = savedBuiltinEdit
-                  ? "Saved! \u201C" + name + "\u201D is now a real journal entry saved in the database \u2014 it replaces the built-in example here in All Journals, and from now on you can edit or delete it like any other entry." + mushroomCountNote + droppedNote + locationNote
-                  : "Saved! Your new journal entry \u201C" + name + "\u201D is live — it\u2019s right here in All Journals." + mushroomCountNote + droppedNote + locationNote;
+                  ? "Saved! \u201C" + name + "\u201D is now a real journal entry saved in the database \u2014 it replaces the built-in example here in All Journals, and from now on you can edit or delete it like any other entry." + mushroomCountNote + droppedNote + videoNote + locationNote
+                  : "Saved! Your new journal entry \u201C" + name + "\u201D is live — it\u2019s right here in All Journals." + mushroomCountNote + droppedNote + videoNote + locationNote;
                 if (successBox) successBox.hidden = false;
                 if (savedBuiltinEdit) {
                   /* Clears the editing state (including
@@ -4931,6 +5064,7 @@
                   setFormMushrooms([{ name: "", sci: "", safety: "unsure" }]);
                   clearSelectedPhotos();
                   clearStoryEditor();
+                  updateYouTubeStatus();
                   setDiaryToday();
                 }
                 showView("journal-all");
@@ -4981,7 +5115,7 @@
                   p_place: place,
                   p_safety_tag: firstMushroom.safety,
                   p_note: note,
-                  p_story: story ? story : null,
+                  p_story: storyToSave ? storyToSave : null,
                   p_photo_url: photos.length ? photos[0] : null,
                   p_photos: photos
                 };
@@ -5013,7 +5147,7 @@
                 resetDiaryFormToNew();
                 var successBox = document.getElementById("diary-success");
                 var successText = document.getElementById("diary-success-text");
-                if (successText) successText.textContent = "Saved! Your changes to \u201C" + editedName + "\u201D are live \u2014 the updated entry is right here in All Journals." + (formMushrooms.length > 1 ? " It now records " + formMushrooms.length + " mushrooms." : "") + locationNote;
+                if (successText) successText.textContent = "Saved! Your changes to \u201C" + editedName + "\u201D are live \u2014 the updated entry is right here in All Journals." + (formMushrooms.length > 1 ? " It now records " + formMushrooms.length + " mushrooms." : "") + videoNote + locationNote;
                 if (successBox) successBox.hidden = false;
                 showView("journal-all");
                 removeEntryFromPage(editedJournalId);
@@ -5130,6 +5264,7 @@
             photo: entry.photo,
             photos: entryPhotosOf(entry),
             placeIndex: entry.placeIndex,
+            youtubeId: entry.youtubeId || "",
             storyRaw: entry.storyRaw || "",
             storyHtml: entry.storyHtml || "",
             storyParas: entry.storyParas || []
