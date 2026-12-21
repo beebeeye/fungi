@@ -959,6 +959,82 @@
       .add-mushroom-btn { margin-top: 12px; width: 100%; justify-content: center; }
       .multi-note { margin-top: 10px; }
 
+      /* ---------- Guestbook (messages, family approves first) ---------- */
+      #guestbook { scroll-margin-top: 140px; }
+      .guestbook-layout { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 24px; align-items: start; }
+      .guestbook-form {
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 26px;
+      }
+      .guestbook-form h3 { font-size: 1.45rem; font-weight: 800; margin-bottom: 16px; }
+      .guestbook-form .field { display: grid; gap: 7px; margin-bottom: 16px; }
+      .guestbook-form label { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.08rem; }
+      .guestbook-form .field-hint { margin: 0; color: var(--ink-soft); font-size: 0.95rem; font-weight: 600; }
+      .guestbook-form input[type="text"], .guestbook-form textarea {
+        width: 100%; font-family: "Nunito", sans-serif; font-size: 1.05rem; font-weight: 600;
+        color: var(--ink); background: var(--bg); border: 2.5px solid var(--line);
+        border-radius: 14px; padding: 12px 14px; min-height: 52px;
+      }
+      .guestbook-form textarea { min-height: 130px; resize: vertical; line-height: 1.5; }
+      .guestbook-form input:focus, .guestbook-form textarea:focus {
+        outline: 3px solid var(--green-soft); border-color: var(--green);
+      }
+      .guestbook-form input:disabled, .guestbook-form textarea:disabled { opacity: 0.55; }
+      .guestbook-count-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+      .guestbook-count { color: var(--ink-soft); font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+      .guestbook-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      .guestbook-feedback { display: none; margin: 0 0 16px; border-radius: 14px; padding: 13px 18px; font-weight: 800; }
+      .guestbook-feedback.show { display: block; }
+      .guestbook-feedback.is-success { background: var(--green-soft); color: var(--green-deep); }
+      .guestbook-feedback.is-error { background: #fdecec; color: #7f1218; }
+      @media (prefers-color-scheme: dark) { .guestbook-feedback.is-error { background: #3d1f22; color: #ffb4b8; } }
+      .guestbook-form .btn[type="submit"] { width: 100%; justify-content: center; }
+      .guestbook-form .btn[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+      .guestbook-family-row { margin-top: 18px; padding-top: 16px; border-top: 2px dashed var(--line); text-align: center; }
+      .guestbook-family-btn { min-height: 44px; padding: 8px 18px; font-size: 0.98rem; }
+      body.family-unlocked .guestbook-family-row { display: none; }
+      .guestbook-list-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; }
+      .guestbook-status { color: var(--ink-soft); font-weight: 700; margin: 0 0 14px; }
+      .guestbook-list { display: grid; gap: 14px; }
+      .guestbook-message {
+        background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 18px 20px;
+      }
+      .gm-head { display: flex; align-items: center; gap: 12px; }
+      .gm-avatar {
+        width: 44px; height: 44px; flex: none; border-radius: 50%;
+        background: var(--green-soft); color: var(--green-deep);
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.2rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .gm-name { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.12rem; display: block; line-height: 1.2; overflow-wrap: anywhere; }
+      .gm-date { color: var(--ink-soft); font-size: 0.92rem; font-weight: 700; display: block; }
+      .gm-text { margin: 12px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .gm-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .gm-approve {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 0.98rem;
+        background: var(--green); color: #fff; border: 2px solid var(--green);
+        border-radius: 999px; padding: 8px 18px; min-height: 44px; cursor: pointer;
+      }
+      .gm-approve:hover { background: var(--green-deep); }
+      @media (prefers-color-scheme: dark) { .gm-approve { color: #12211a; background: #8fcea5; border-color: #8fcea5; } .gm-approve:hover { background: #a8dcba; } }
+      .gm-approve:disabled, .guestbook-message .btn-delete:disabled { opacity: 0.6; cursor: wait; }
+      body:not(.family-unlocked) .gm-family-actions { display: none !important; }
+      .guestbook-pending {
+        margin-top: 24px; background: var(--green-soft); border: 2px solid var(--green);
+        border-radius: var(--radius); padding: 24px;
+      }
+      .guestbook-pending h3 { font-size: 1.45rem; font-weight: 800; }
+      .guestbook-pending-sub { color: var(--green-deep); font-weight: 700; margin: 6px 0 16px; }
+      .pending-count-chip {
+        display: inline-flex; align-items: center; background: var(--gold); color: #2a1e05;
+        font-weight: 800; font-size: 0.85rem; border-radius: 999px; padding: 2px 10px; margin-left: 6px;
+      }
+      @media (max-width: 900px) {
+        .guestbook-layout { grid-template-columns: 1fr; }
+        .guestbook-form, .guestbook-pending { padding: 22px 18px; }
+      }
+
       /* ---------- Responsive ---------- */
       @media (max-width: 900px) {
         .hero-grid { grid-template-columns: 1fr; }
@@ -990,6 +1066,7 @@
           <button type="button" data-nav="journal">Journal</button>
           <button type="button" data-nav="games">Games</button>
           <button type="button" data-nav="map">Map</button>
+          <button type="button" data-nav="guestbook">Guestbook</button>
           <button type="button" data-nav="about">About &amp; Contact</button>
         </div>
       </div>
@@ -1143,6 +1220,59 @@
         </div>
       </section>
 
+      <!-- Guestbook: visitors leave a message, family approves it
+           before it appears here (see the guestbook code below). -->
+      <section class="block" id="guestbook">
+        <div class="wrap">
+          <div class="section-head"><h2>Guestbook</h2></div>
+          <p class="section-sub">Did you enjoy YF&rsquo;s fungi finds? Leave a kind message below! A grown-up in YF&rsquo;s family reads every message first, so yours may take a little while to appear here.</p>
+          <div class="guestbook-layout">
+            <form class="guestbook-form" id="guestbook-form" novalidate>
+              <h3>Leave a message for YF</h3>
+              <div class="field">
+                <label for="guestbook-name">Your name</label>
+                <input type="text" id="guestbook-name" name="name" maxlength="40" autocomplete="off" placeholder="e.g. Alex, or Ms. Smith&rsquo;s class" />
+                <p class="field-hint">First name or nickname only, please — no last names, school names, phone numbers or addresses.</p>
+              </div>
+              <div class="field">
+                <div class="guestbook-count-row">
+                  <label for="guestbook-message">Your message</label>
+                  <span class="guestbook-count" id="guestbook-count">0 / 500</span>
+                </div>
+                <textarea id="guestbook-message" name="message" maxlength="500" placeholder="e.g. I loved the fly agaric photos! Have you ever found a mushroom bigger than your hand?"></textarea>
+              </div>
+              <div class="guestbook-honeypot" aria-hidden="true">
+                <label for="guestbook-website">Website</label>
+                <input type="text" id="guestbook-website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <p class="guestbook-feedback" id="guestbook-feedback" role="status"></p>
+              <button type="submit" class="btn btn-primary" id="guestbook-submit">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span id="guestbook-submit-label">Send message</span>
+              </button>
+              <div class="guestbook-family-row">
+                <button type="button" class="btn btn-ghost guestbook-family-btn" id="guestbook-family-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  Family: review waiting messages
+                </button>
+              </div>
+            </form>
+            <div class="guestbook-messages-wrap">
+              <h3 class="guestbook-list-title">Messages for YF</h3>
+              <p class="guestbook-status" id="guestbook-status" role="status">Loading messages&hellip;</p>
+              <button type="button" class="btn btn-ghost" id="guestbook-retry" hidden>Try loading messages again</button>
+              <div class="guestbook-list" id="guestbook-list"></div>
+            </div>
+          </div>
+          <div class="guestbook-pending" id="guestbook-pending" hidden>
+            <h3>Waiting for family review<span class="pending-count-chip" id="pending-count-chip" hidden></span></h3>
+            <p class="guestbook-pending-sub">These messages are not public yet. Approve the kind ones to put them on the guestbook, and delete anything that doesn&rsquo;t belong here.</p>
+            <p class="guestbook-status" id="pending-status" role="status"></p>
+            <div class="guestbook-list" id="pending-list"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- About Me & Contact -->
       <section class="block" id="about">
         <div class="wrap">
@@ -1251,9 +1381,10 @@
             </div>
           </div>
           <div class="edit-mode-panel" id="edit-mode-panel" hidden>
-            <p class="edit-mode-text">Edit mode is on — write a new journal, or tap Edit on any journal below to change it. Journals saved in the database can be deleted from here too.</p>
+            <p class="edit-mode-text">Edit mode is on — write a new journal, tap Edit on any journal below to change it, or review guestbook messages waiting for approval. Journals saved in the database can be deleted from here too.</p>
             <p class="net-warning" id="family-net-warning" role="alert" hidden></p>
             <button type="button" class="btn btn-primary" data-write-diary>&#x2795; Write a Journal</button>
+            <button type="button" class="btn btn-ghost" id="goto-guestbook-review">Review guestbook messages<span class="pending-count-chip" id="pending-count-chip-edit" hidden></span></button>
           </div>
           <p>Every journal entry YF has written, all on one page — newest first. One entry is one walk, and it can list many mushrooms found together on that walk — each mushroom is named in its entry with its own scientific name and safety tag. No tapping to expand: the full story of each find is already open for you to read.</p>
           <div class="all-journal-meta">
@@ -1299,7 +1430,7 @@
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f6b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </div>
         <h2 id="gate-title">Family passcode</h2>
-        <p>Editing journals is just for YF and family. Enter the family passcode to turn on Edit Journals — you can write a new journal, or edit and delete the entries in All Journals.</p>
+        <p>This is just for YF and family. Enter the family passcode to turn on Edit Journals — you can write a new journal, edit and delete the entries in All Journals, and review guestbook messages before they appear.</p>
         <form class="gate-form" id="gate-form" novalidate>
           <div>
             <label for="gate-passcode">Passcode</label>
@@ -3203,7 +3334,8 @@
           }
           document.body.classList.toggle("family-unlocked", !!on);
           syncEditToggle();
-          if (on) { ensureCardActions(); checkSupabaseReachable(); refreshMapFromJournal(); }
+          if (on) { ensureCardActions(); checkSupabaseReachable(); refreshMapFromJournal(); loadPendingMessages(); }
+          else clearPendingMessages();
         }
 
         function openDeleteConfirm(journalId) {
@@ -3522,18 +3654,21 @@
         }
 
         /* Why the gate was opened: "write" (a Write a Journal button —
-           unlocking continues on to the diary form) or "edit-toggle"
+           unlocking continues on to the diary form), "edit-toggle"
            (the Edit Journals switch — unlocking just turns edit mode
            on and stays in All Journals; cancelling the gate leaves
-           the switch off). */
+           the switch off), or "guestbook" (the Family review button
+           on the home page — unlocking stays on the home page and
+           shows the messages waiting for approval). */
         var gatePurpose = "write";
         function openDiaryGate(purpose) {
           gatePurpose = purpose || "write";
           if (diaryUnlocked) {
-            if (gatePurpose !== "edit-toggle") showView("write");
+            if (gatePurpose === "write") showView("write");
+            else if (gatePurpose === "guestbook") scrollToGuestbook();
             return;
           }
-          if (!gateOverlay) { showView("write"); return; }
+          if (!gateOverlay) { if (gatePurpose === "write") showView("write"); return; }
           gateSession++;
           setGateChecking(false);
           gateError.classList.remove("show");
@@ -3573,7 +3708,8 @@
                 enteredPasscode = entered;
                 setFamilyUnlocked(true);
                 closeDiaryGate();
-                if (gatePurpose !== "edit-toggle") showView("write");
+                if (gatePurpose === "write") showView("write");
+                else if (gatePurpose === "guestbook") scrollToGuestbook();
                 gatePurpose = "write";
                 return;
               }
@@ -3598,6 +3734,334 @@
           if (ev.key === "Escape" && gateOverlay && !gateOverlay.hidden) closeDiaryGate();
           if (ev.key === "Escape" && deleteOverlay && !deleteOverlay.hidden) closeDeleteConfirm();
         });
+
+        /* ---------- Guestbook: leave a message, family approves first ----------
+           Messages live in the guestbook_messages table in the same
+           Supabase project. The database rules (row-level security)
+           do the real guarding, not this page:
+             - anyone may INSERT, but only with approved = false, so a
+               new message can never appear on the page by itself;
+             - anyone may SELECT, but only approved rows come back;
+             - there is no public update or delete at all.
+           The waiting messages are only readable through the
+           list_pending_messages database function, and approving or
+           deleting only through moderate_message — both check the
+           family passcode server-side (the same passcode as the
+           journals), so unlocking family mode is what lets a grown-up
+           review the guestbook. Message text is always shown as plain
+           text (escaped, never turned into links or HTML). */
+        var guestbookForm = document.getElementById("guestbook-form");
+        var guestbookNameInput = document.getElementById("guestbook-name");
+        var guestbookMessageInput = document.getElementById("guestbook-message");
+        var guestbookHoneypot = document.getElementById("guestbook-website");
+        var guestbookCount = document.getElementById("guestbook-count");
+        var guestbookFeedback = document.getElementById("guestbook-feedback");
+        var guestbookSubmitBtn = document.getElementById("guestbook-submit");
+        var guestbookSubmitLabel = document.getElementById("guestbook-submit-label");
+        var guestbookStatus = document.getElementById("guestbook-status");
+        var guestbookRetryBtn = document.getElementById("guestbook-retry");
+        var guestbookList = document.getElementById("guestbook-list");
+        var pendingPanel = document.getElementById("guestbook-pending");
+        var pendingStatus = document.getElementById("pending-status");
+        var pendingList = document.getElementById("pending-list");
+        var guestbookSending = false;
+        var guestbookLastSentAt = 0;
+
+        function scrollToGuestbook() {
+          showView("home");
+          window.setTimeout(function () {
+            var el = document.getElementById("guestbook");
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 30);
+          setNav("guestbook");
+        }
+
+        function formatMessageDate(iso) {
+          var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return "";
+          return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+        }
+
+        function messageCardHtml(row, pending) {
+          var name = String(row.name || "").trim() || "A visitor";
+          var initial = name.charAt(0).toUpperCase() || "?";
+          var html = '<article class="guestbook-message" data-message-id="' + escapeHtml(String(row.id)) + '">';
+          html += '<div class="gm-head"><span class="gm-avatar" aria-hidden="true">' + escapeHtml(initial) + '</span>';
+          html += '<span><span class="gm-name">' + escapeHtml(name) + '</span>';
+          html += '<span class="gm-date">' + escapeHtml(formatMessageDate(row.created_at)) + '</span></span></div>';
+          html += '<p class="gm-text">' + escapeHtml(row.message || "") + '</p>';
+          html += '<div class="gm-actions' + (pending ? '' : ' gm-family-actions') + '">';
+          if (pending) {
+            html += '<button type="button" class="gm-approve" data-approve-message="' + escapeHtml(String(row.id)) + '">' +
+              '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
+              'Approve</button>';
+          }
+          html += '<button type="button" class="btn-delete" data-delete-message="' + escapeHtml(String(row.id)) + '" aria-label="Delete the message from ' + escapeHtml(name) + '">' +
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+            '<span>Delete</span></button>';
+          html += '</div></article>';
+          return html;
+        }
+
+        /* True when the database answered but the guestbook table or
+           its functions are not set up yet (the one-time SQL has not
+           been run) — a "coming soon" state, not a visitor error. */
+        function isGuestbookNotSetUp(err) {
+          if (!err || err.kind !== "http") return false;
+          var text = (err.serverText || "") + " " + (err.serverMessage || "");
+          return err.status === 404 || text.indexOf("PGRST205") !== -1 || text.indexOf("PGRST202") !== -1 ||
+            /guestbook_messages|list_pending_messages|moderate_message/.test(text) && /could not find|does not exist/i.test(text);
+        }
+
+        function setGuestbookFormEnabled(on) {
+          [guestbookNameInput, guestbookMessageInput, guestbookSubmitBtn].forEach(function (el) {
+            if (el) el.disabled = !on;
+          });
+        }
+
+        function showGuestbookFeedback(text, isError) {
+          if (!guestbookFeedback) return;
+          guestbookFeedback.textContent = text;
+          guestbookFeedback.className = "guestbook-feedback show " + (isError ? "is-error" : "is-success");
+        }
+        function hideGuestbookFeedback() {
+          if (guestbookFeedback) guestbookFeedback.className = "guestbook-feedback";
+        }
+
+        function loadGuestbookMessages() {
+          if (!guestbookList) return;
+          if (guestbookStatus) { guestbookStatus.textContent = "Loading messages\u2026"; guestbookStatus.hidden = false; }
+          if (guestbookRetryBtn) guestbookRetryBtn.hidden = true;
+          supabaseFetch(SUPABASE_URL + "/rest/v1/guestbook_messages?select=id,name,message,created_at&approved=eq.true&order=created_at.desc&limit=100", {
+            method: "GET",
+            headers: supabaseHeaders()
+          }, 12000).then(function (res) {
+            if (!res.ok) return supabaseHttpError(res);
+            return res.json();
+          }).then(function (rows) {
+            setGuestbookFormEnabled(true);
+            rows = rows || [];
+            guestbookList.innerHTML = rows.map(function (row) { return messageCardHtml(row, false); }).join("");
+            if (guestbookStatus) {
+              guestbookStatus.textContent = rows.length ? "" : "No messages yet \u2014 be the first to say hello to YF!";
+              guestbookStatus.hidden = !!rows.length;
+            }
+          }).catch(function (err) {
+            guestbookList.innerHTML = "";
+            if (isGuestbookNotSetUp(err)) {
+              setGuestbookFormEnabled(false);
+              if (guestbookStatus) {
+                guestbookStatus.textContent = "The guestbook is being planted right now \u2014 please check back soon!";
+                guestbookStatus.hidden = false;
+              }
+              return;
+            }
+            if (guestbookStatus) {
+              guestbookStatus.textContent = (err && err.kind === "http")
+                ? "Messages couldn\u2019t load just now \u2014 please try again in a little while."
+                : "Messages couldn\u2019t load from here \u2014 this page couldn\u2019t reach the message database. Please check your connection, or open the published page in a normal browser.";
+              guestbookStatus.hidden = false;
+            }
+            if (guestbookRetryBtn) guestbookRetryBtn.hidden = false;
+          });
+        }
+        if (guestbookRetryBtn) guestbookRetryBtn.addEventListener("click", loadGuestbookMessages);
+
+        function updateGuestbookCount() {
+          if (guestbookCount && guestbookMessageInput) {
+            guestbookCount.textContent = guestbookMessageInput.value.length + " / 500";
+          }
+        }
+        if (guestbookMessageInput) guestbookMessageInput.addEventListener("input", updateGuestbookCount);
+
+        if (guestbookForm) guestbookForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          if (guestbookSending) return;
+          /* A filled honeypot means a spam bot: pretend it worked,
+             send nothing. */
+          if (guestbookHoneypot && guestbookHoneypot.value.trim()) {
+            guestbookForm.reset();
+            updateGuestbookCount();
+            showGuestbookFeedback("Thank you! Your message was sent to YF\u2019s family. It will appear here after a grown-up checks it.", false);
+            return;
+          }
+          var name = guestbookNameInput ? guestbookNameInput.value.trim() : "";
+          var message = guestbookMessageInput ? guestbookMessageInput.value.trim() : "";
+          if (!name) {
+            showGuestbookFeedback("Please write your name first \u2014 a first name or nickname is perfect.", true);
+            if (guestbookNameInput) guestbookNameInput.focus();
+            return;
+          }
+          if (!message) {
+            showGuestbookFeedback("Please write a message for YF first.", true);
+            if (guestbookMessageInput) guestbookMessageInput.focus();
+            return;
+          }
+          if (Date.now() - guestbookLastSentAt < 20000) {
+            showGuestbookFeedback("Thank you \u2014 that message is on its way! Please wait a little before sending another one.", false);
+            return;
+          }
+          guestbookSending = true;
+          hideGuestbookFeedback();
+          if (guestbookSubmitBtn) guestbookSubmitBtn.disabled = true;
+          if (guestbookSubmitLabel) guestbookSubmitLabel.textContent = "Sending\u2026";
+          supabaseFetch(SUPABASE_URL + "/rest/v1/guestbook_messages", {
+            method: "POST",
+            headers: supabaseHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+            body: JSON.stringify({ name: name.slice(0, 40), message: message.slice(0, 500), approved: false })
+          }).then(function (res) {
+            if (!res.ok) return supabaseHttpError(res);
+            guestbookLastSentAt = Date.now();
+            guestbookForm.reset();
+            updateGuestbookCount();
+            showGuestbookFeedback("Thank you! Your message was sent to YF\u2019s family. It will appear here after a grown-up checks it.", false);
+          }).catch(function (err) {
+            if (isGuestbookNotSetUp(err)) {
+              setGuestbookFormEnabled(false);
+              showGuestbookFeedback("The guestbook is being planted right now, so messages can\u2019t be sent yet \u2014 please check back soon! Your words are still in the boxes above.", true);
+            } else if (err && err.kind === "http") {
+              showGuestbookFeedback("Oh no \u2014 your message couldn\u2019t be sent (the database answered with an error). Your words are still in the boxes above; please try again in a little while.", true);
+            } else {
+              showGuestbookFeedback("Oh no \u2014 your message couldn\u2019t be sent, because this page couldn\u2019t reach the message database. Your words are still in the boxes above; please try again in a little while, or from the published page in a normal browser.", true);
+            }
+          }).then(function () {
+            guestbookSending = false;
+            if (guestbookSubmitLabel) guestbookSubmitLabel.textContent = "Send message";
+            /* Re-enable unless the not-set-up state disabled the form. */
+            if (guestbookNameInput && !guestbookNameInput.disabled && guestbookSubmitBtn) guestbookSubmitBtn.disabled = false;
+          });
+        });
+
+        /* ---------- Family review of waiting messages ---------- */
+        function syncPendingCounts(n) {
+          ["pending-count-chip", "pending-count-chip-edit"].forEach(function (id) {
+            var chip = document.getElementById(id);
+            if (!chip) return;
+            chip.textContent = n ? String(n) : "";
+            chip.hidden = !n;
+          });
+        }
+
+        function loadPendingMessages() {
+          if (!diaryUnlocked || !pendingPanel || !pendingList) return;
+          pendingPanel.hidden = false;
+          if (pendingStatus) { pendingStatus.textContent = "Loading waiting messages\u2026"; pendingStatus.hidden = false; }
+          supabaseFetch(SUPABASE_URL + "/rest/v1/rpc/list_pending_messages", {
+            method: "POST",
+            headers: supabaseHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ p_pass: enteredPasscode })
+          }).then(function (res) {
+            if (!res.ok) return supabaseHttpError(res);
+            return res.json();
+          }).then(function (rows) {
+            rows = rows || [];
+            syncPendingCounts(rows.length);
+            pendingList.innerHTML = rows.map(function (row) { return messageCardHtml(row, true); }).join("");
+            if (pendingStatus) {
+              pendingStatus.textContent = rows.length
+                ? rows.length + (rows.length === 1 ? " message is" : " messages are") + " waiting for your review."
+                : "No messages waiting \u2014 all caught up!";
+              pendingStatus.hidden = false;
+            }
+          }).catch(function (err) {
+            pendingList.innerHTML = "";
+            syncPendingCounts(0);
+            if (!pendingStatus) return;
+            pendingStatus.hidden = false;
+            if (isGuestbookNotSetUp(err)) {
+              pendingStatus.textContent = "The guestbook isn\u2019t set up in the database yet, so there are no waiting messages to review. Once the one-time guestbook SQL has been run in Supabase, waiting messages will show up here.";
+            } else if (err && err.kind === "http" && /wrong passcode/i.test(err.serverText || "")) {
+              pendingStatus.textContent = "The database rejected the family passcode it received. Turn Edit Journals off and on again in All Journals, carefully retype the passcode, then come back here.";
+            } else if (err && err.kind === "http") {
+              pendingStatus.textContent = "Waiting messages couldn\u2019t load \u2014 the database answered with an error. Please try again in a little while.";
+            } else {
+              pendingStatus.textContent = "Waiting messages couldn\u2019t load from here \u2014 this page couldn\u2019t reach the message database. Please try again from the published page in a normal browser.";
+            }
+          });
+        }
+
+        /* Locking family mode takes the waiting messages off the page
+           completely — they are not public, so they do not stay in
+           the page for the next person who picks up the device. */
+        function clearPendingMessages() {
+          if (pendingList) pendingList.innerHTML = "";
+          if (pendingStatus) pendingStatus.textContent = "";
+          if (pendingPanel) pendingPanel.hidden = true;
+          syncPendingCounts(0);
+        }
+
+        function moderateMessage(id, action, btn) {
+          if (!diaryUnlocked) { openDiaryGate("guestbook"); return; }
+          if (btn) btn.disabled = true;
+          supabaseFetch(SUPABASE_URL + "/rest/v1/rpc/moderate_message", {
+            method: "POST",
+            headers: supabaseHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ p_id: Number(id), p_pass: enteredPasscode, p_action: action })
+          }).then(function (res) {
+            if (!res.ok) return supabaseHttpError(res);
+            loadGuestbookMessages();
+            loadPendingMessages();
+            if (pendingStatus) {
+              pendingStatus.textContent = action === "approve"
+                ? "Approved \u2014 that message is now on the guestbook for everyone to read."
+                : "Deleted \u2014 that message is gone.";
+              pendingStatus.hidden = false;
+            }
+          }).catch(function (err) {
+            if (btn) btn.disabled = false;
+            if (!pendingStatus) return;
+            pendingStatus.hidden = false;
+            if (isGuestbookNotSetUp(err)) {
+              pendingStatus.textContent = "The guestbook isn\u2019t set up in the database yet, so that didn\u2019t go through. Run the one-time guestbook SQL in Supabase first.";
+            } else if (err && err.kind === "http" && /wrong passcode/i.test(err.serverText || "")) {
+              pendingStatus.textContent = "That didn\u2019t go through \u2014 the database rejected the family passcode it received. Turn Edit Journals off and on again in All Journals and retype the passcode, then try once more.";
+            } else if (err && err.kind === "http") {
+              pendingStatus.textContent = "That didn\u2019t go through \u2014 the database answered with an error. Please try again in a little while.";
+            } else {
+              pendingStatus.textContent = "That didn\u2019t go through \u2014 this page couldn\u2019t reach the message database. Please try again from the published page in a normal browser.";
+            }
+          });
+        }
+
+        var guestbookSection = document.getElementById("guestbook");
+        if (guestbookSection) guestbookSection.addEventListener("click", function (ev) {
+          var approveBtn = ev.target && ev.target.closest ? ev.target.closest("[data-approve-message]") : null;
+          if (approveBtn) {
+            moderateMessage(approveBtn.getAttribute("data-approve-message"), "approve", approveBtn);
+            return;
+          }
+          var deleteBtn = ev.target && ev.target.closest ? ev.target.closest("[data-delete-message]") : null;
+          if (deleteBtn) {
+            /* Two taps to delete, so a stray tap can\u2019t remove a
+               kind message. The button says so while it is armed. */
+            var label = deleteBtn.querySelector("span");
+            if (deleteBtn.getAttribute("data-armed") !== "1") {
+              deleteBtn.setAttribute("data-armed", "1");
+              if (label) label.textContent = "Tap again to delete";
+              window.setTimeout(function () {
+                deleteBtn.removeAttribute("data-armed");
+                if (label) label.textContent = "Delete";
+              }, 4000);
+              return;
+            }
+            deleteBtn.removeAttribute("data-armed");
+            moderateMessage(deleteBtn.getAttribute("data-delete-message"), "delete", deleteBtn);
+          }
+        });
+
+        var guestbookFamilyBtn = document.getElementById("guestbook-family-btn");
+        if (guestbookFamilyBtn) guestbookFamilyBtn.addEventListener("click", function () {
+          if (diaryUnlocked) { loadPendingMessages(); scrollToGuestbook(); }
+          else openDiaryGate("guestbook");
+        });
+        var gotoGuestbookReviewBtn = document.getElementById("goto-guestbook-review");
+        if (gotoGuestbookReviewBtn) gotoGuestbookReviewBtn.addEventListener("click", function () {
+          loadPendingMessages();
+          scrollToGuestbook();
+        });
+
+        loadGuestbookMessages();
 
         /* ---------- View switching ---------- */
         var viewHome = document.getElementById("view-home");
@@ -5418,7 +5882,8 @@
         }
         loadSupabaseEntries();
 
-        if (window.location.hash === "#map") showView("map");
+        if (window.location.hash === "#guestbook") scrollToGuestbook();
+        else if (window.location.hash === "#map") showView("map");
         else if (window.location.hash === "#games") showView("games");
         else if (window.location.hash === "#write" || window.location.hash === "#write-diary") { showView("journal-all"); openDiaryGate(); }
         else if (window.location.hash === "#all-journals" || window.location.hash === "#journal-all" || window.location.hash === "#journal") showView("journal-all");
